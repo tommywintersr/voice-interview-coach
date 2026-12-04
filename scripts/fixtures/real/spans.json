@@ -1,0 +1,10 @@
+[
+  { "start_ms": 0, "end_ms": 4500, "speaker": 0 },
+  { "start_ms": 4800, "end_ms": 46000, "speaker": 1 },
+  { "start_ms": 46500, "end_ms": 50500, "speaker": 0 },
+  { "start_ms": 50800, "end_ms": 70500, "speaker": 1 },
+  { "start_ms": 70800, "end_ms": 74500, "speaker": 0 },
+  { "start_ms": 74800, "end_ms": 80500, "speaker": 1 },
+  { "start_ms": 80800, "end_ms": 84500, "speaker": 0 },
+  { "start_ms": 84800, "end_ms": 95500, "speaker": 1 }
+]

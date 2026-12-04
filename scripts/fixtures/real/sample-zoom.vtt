@@ -1,0 +1,33 @@
+WEBVTT
+
+1
+00:00:01.200 --> 00:00:07.900
+Morgan Hale: Thanks for making the time today. To start, can you walk me through a product you launched recently and what your role was?
+
+2
+00:00:08.400 --> 00:00:41.000
+Pat Doe: Sure. Last year I led the launch of a self-serve onboarding flow for our analytics product. I owned the roadmap, worked with two engineering teams and a designer, and we cut the time to a first dashboard from three days to about four hours. Activation went from thirty one percent to forty four percent in the first quarter.
+
+3
+00:00:41.500 --> 00:00:45.000
+Morgan Hale: How did you decide what to build first?
+
+4
+00:00:45.600 --> 00:01:12.000
+Pat Doe: We looked at where new accounts dropped off. Most stalled at connecting a data source, so we built guided connectors first and tested them with ten customers before the wider release. The second thing was sample data, so people could see a dashboard before their own data arrived.
+
+5
+00:01:12.500 --> 00:01:18.000
+Morgan Hale: Tell me about a time you disagreed with an engineering lead. What happened?
+
+6
+00:01:18.600 --> 00:01:52.000
+Pat Doe: The lead wanted to rebuild the permissions model before launch. I thought it would delay us by a quarter. We agreed to ship with a narrower model and schedule the rebuild, and I wrote down the risks so leadership could see the trade-off. We did the rebuild two months later with real usage data.
+
+7
+00:01:52.500 --> 00:01:58.000
+Morgan Hale: Great. What would you do differently next time?
+
+8
+00:01:58.600 --> 00:02:20.000
+Pat Doe: I would bring support in earlier. They saw the confusing steps in the onboarding flow weeks before our dashboards did, and we could have fixed two of them before launch.

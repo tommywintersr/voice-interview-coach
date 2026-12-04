@@ -1,0 +1,49 @@
+/* Dial in (CallIn.tsx), Call me (CallMe.tsx) and the global line banner (LineBanner.tsx). Shared token names only; styles.css owns the values.
+   The Prepare mode cards live in views/prepare/prepare.css (pp- names). */
+
+/* ---------- CallIn and CallMe card ---------- */
+.ci-card h2 { margin: 0 0 var(--space-2); font-size: var(--title-sm); line-height: var(--lh-title-sm); font-weight: var(--weight-semibold); }
+.ci-card p { margin: var(--space-3) 0; }
+.ci-callout { margin: var(--space-4) 0; }
+.ci-busy { display: flex; align-items: center; gap: var(--space-4); margin: 0; font-weight: var(--weight-medium); font-size: var(--text-lg); line-height: var(--lh-lg); }
+.ci-busy svg { color: var(--text-muted); }
+.ci-spin { animation: ci-spin 1s linear infinite; }
+@keyframes ci-spin { to { transform: rotate(360deg); } }
+.ci-call { display: none; width: 100%; margin: var(--space-2) 0 var(--space-4); }
+
+.callin-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.callin-countdown {
+  display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--mono); font-size: var(--text-md);
+  font-variant-numeric: tabular-nums; color: var(--text-muted);
+}
+.callin-dial { margin: var(--space-3) 0 0; color: var(--text-muted); font-size: var(--text-xs); line-height: var(--lh-xs); font-weight: var(--weight-semibold); text-transform: uppercase; letter-spacing: var(--tracking-caps); }
+.callin-number {
+  display: inline-block; margin: var(--space-2) 0 var(--space-4); font-family: var(--mono); font-size: var(--title-lg); line-height: var(--lh-title-lg); font-weight: var(--weight-semibold);
+  font-variant-numeric: tabular-nums; color: var(--text); text-decoration: none;
+}
+a.callin-number:hover { text-decoration: underline; text-underline-offset: 3px; }
+.callin-loaded { border-top: 1px solid var(--border); padding-top: var(--space-4); margin: var(--space-5) 0 var(--space-4); }
+.callin-caller { font-weight: var(--weight-medium); margin: var(--space-2) 0; }
+.callin-timer { margin: var(--space-2) 0; font-family: var(--mono); font-size: var(--title-lg); line-height: var(--lh-title-lg); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; }
+.callin-check { display: flex; flex-direction: row; align-items: flex-start; font-weight: var(--weight-regular); gap: var(--space-3); margin: var(--space-4) 0 var(--space-2); cursor: pointer; }
+.callin-check input { margin-top: var(--space-2); }
+.callin-btn { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+@media (max-width: 719px) {
+  .ci-call { display: inline-flex; min-height: var(--tap); }
+  .callin-btn { min-height: var(--tap); }
+}
+@media (prefers-reduced-motion: reduce) { .ci-spin { animation: none; } }
+
+/* ---------- Global line banner (a Callout in the shell's status slot) ---------- */
+.callin-banner { border-radius: 0; border-width: 0 0 1px; }
+.callin-banner-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.callin-banner-text { flex: 1 1 240px; min-width: 0; font-size: var(--text-md); }
+.callin-banner-time { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.callin-banner-actions { display: inline-flex; flex-wrap: wrap; gap: var(--space-3); }
+.callin-banner-btn { display: inline-flex; align-items: center; gap: var(--space-2); }
+.callin-banner-err { flex-basis: 100%; color: var(--danger-strong); font-size: var(--text-sm); }
+@media (max-width: 640px) {
+  .callin-banner-actions { flex-basis: 100%; }
+  .callin-banner-btn { min-height: var(--tap); }
+}

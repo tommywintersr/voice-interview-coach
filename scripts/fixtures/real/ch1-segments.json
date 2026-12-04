@@ -1,0 +1,7 @@
+[
+  { "start_ms": 5000, "end_ms": 30000, "text": "Sure. Last year I led the launch of a routing assistant for dispatchers, working closely with zqxa's old team in operations, and I owned the roadmap, the pilot plan and the trade-offs with data science from the first prototype to general release.", "words": [] },
+  { "start_ms": 30500, "end_ms": 45000, "text": "We measured adoption every week and late deliveries dropped by a third after the second phase.", "words": [] },
+  { "start_ms": 51000, "end_ms": 70000, "text": "We agreed on a shared metric first, then I ran two pricing experiments with finance and wrote the decision memo myself, which the leadership team approved after one review round with the sales leads and Zqxavier from support.", "words": [] },
+  { "start_ms": 75000, "end_ms": 80000, "text": "Around one eighty base.", "words": [] },
+  { "start_ms": 85000, "end_ms": 95000, "text": "Yes, what does the team look like next year?", "words": [] }
+]

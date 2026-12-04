@@ -1,0 +1,17 @@
+/* Post-call views (ProcessingView, ErrorView, StuckLiveView). pc- prefix, tokens only. The Page owns the 760 px width. */
+.pc-mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.pc-card { margin: 0 0 var(--space-5); }
+.pc-head { display: flex; align-items: flex-start; gap: var(--space-5); }
+.pc-tile {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; width: 36px; height: 36px;
+  border-radius: var(--radius-sm); color: var(--text-muted); background: var(--surface-2);
+}
+.pc-tile--danger { color: var(--danger-strong); background: var(--danger-soft); }
+.pc-text { min-width: 0; flex: 1 1 auto; }
+.pc-h { margin: 0 0 var(--space-2); font-size: var(--title-sm); line-height: var(--lh-title-sm); font-weight: var(--weight-semibold); }
+.pc-msg { margin: 0; overflow-wrap: anywhere; }
+.pc-msg--muted { color: var(--text-muted); }
+.pc-row { margin: var(--space-5) 0 0; }
+.pc-card .co { margin-top: var(--space-4); }
+.pc > .sp { margin-top: 0; }
+@media (max-width: 767.98px) { .pc-row .btn { min-height: var(--tap); } }

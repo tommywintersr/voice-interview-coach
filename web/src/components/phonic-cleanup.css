@@ -1,0 +1,27 @@
+/* PhonicCleanupLine (pay-rehearsal.md Gate 24). Tokens only; prefix pcl-. */
+.pcl:not(.co) {
+  display: flex; align-items: flex-start; gap: var(--space-3); margin: var(--space-4) 0 0; padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius); font-size: var(--text-md); line-height: var(--lh-md); color: var(--text);
+  background: var(--surface-2); border: 1px solid var(--border);
+}
+.pcl--deleted:not(.pcl--pending) .pcl-icon { color: var(--success); }
+.pcl--pending .pcl-icon, .pcl--waiting .pcl-icon, .pcl--deleting .pcl-icon { color: var(--text-muted); }
+.pcl-icon { flex: 0 0 auto; margin-top: 2px; }
+.pcl-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pcl-text, .pcl-sub, .pcl-err { margin: 0; }
+.pcl-sub { color: var(--text-muted); font-size: var(--text-sm); line-height: var(--lh-sm); }
+.pcl-err { margin-top: var(--space-3); color: var(--danger-strong); font-weight: var(--weight-semibold); font-size: var(--text-sm); }
+.pcl.co { margin: var(--space-4) 0 0; }
+.pcl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin: var(--space-3) 0 0; }
+.pcl-actions:empty { display: none; }
+.pcl-confirm { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.pcl-confirm-text { font-size: var(--text-sm); color: var(--text-muted); }
+.pcl-spin { animation: pcl-spin 1s linear infinite; }
+@keyframes pcl-spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pcl-spin { animation: none; }
+}
+@media print {
+  .pcl-actions { display: none; }
+}

@@ -1,0 +1,82 @@
+/* Animated stats (review-player.md §4.4). Token names only; st- prefix. No icons; label, number, comparison (R13). */
+.st-count { font-variant-numeric: tabular-nums; }
+
+.st-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin: 0; }
+.st-tile { min-width: 0; margin: 0; display: flex; flex-direction: column; }
+.st-tile--link { position: relative; border-radius: var(--radius); }
+.st-tile--link:hover { background: var(--surface-2); }
+.st-link { color: inherit; text-decoration: none; }
+.st-link::after { content: ""; position: absolute; inset: 0; }
+.st-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.st-label { margin: 0; font-size: var(--text-sm); line-height: var(--lh-sm); font-weight: var(--weight-medium); color: var(--text-muted); }
+.st-dd { margin: var(--space-2) 0 0; display: flex; flex-direction: column; gap: 1px; min-width: 0; flex: 1 1 auto; }
+.st-value { font-size: var(--title-md); font-weight: var(--weight-semibold); line-height: var(--lh-title-md); font-variant-numeric: tabular-nums; color: var(--text); display: inline-flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-3); }
+.st-value--empty { font-size: var(--text-lg); font-weight: var(--weight-medium); color: var(--text-muted); }
+.st-extra { font-size: var(--text-sm); font-weight: var(--weight-medium); }
+.st-compare { font-size: var(--text-sm); line-height: var(--lh-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.st-caption { font-size: var(--text-sm); color: var(--text-muted); line-height: var(--lh-sm); }
+
+.st-ring { position: relative; flex: 0 0 auto; display: inline-block; }
+.st-ring svg { display: block; }
+.st-ring-track { stroke: var(--surface-3); }
+.st-ring-arc { transition: stroke-dasharray 800ms ease-out; }
+.st-ring-center {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  font-size: var(--text-ui); font-weight: var(--weight-semibold); font-variant-numeric: tabular-nums; color: var(--text);
+}
+.st-tone--primary { stroke: var(--accent); }
+.st-tone--success { stroke: var(--success); }
+.st-tone--warning { stroke: var(--warning); }
+.st-tone--danger { stroke: var(--danger); }
+.st-tone--info { stroke: var(--info); }
+.st-tone--muted { stroke: var(--mark-muted); }
+
+/* ---------- tile charts (MiniCharts.tsx): thin marks, 2 px gaps, rounded data ends, recessive guides ---------- */
+.st-chart { position: relative; z-index: 1; margin-top: auto; padding-top: var(--space-3); min-width: 0; }   /* above a link tile's overlay, so marks keep their hover titles */
+.mc-bars { position: relative; display: flex; align-items: flex-end; gap: 2px; height: var(--mc-h, 36px); max-width: 240px; }
+.mc-col { flex: 1 1 0; min-width: 3px; max-width: 14px; height: 100%; display: flex; align-items: flex-end; }
+.mc-bar { display: block; width: 100%; min-height: 2px; border-radius: 2px 2px 0 0; background: var(--mark-muted); }
+.mc-bar--zero { height: 2px; opacity: 0.45; border-radius: 1px; }
+.mc-bar--current { background: var(--viz-1); }
+.mc-bar--warn { background: var(--warning); }
+.mc-col:hover .mc-bar { opacity: 0.8; }
+.mc-guide { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed var(--border-strong); pointer-events: none; }
+
+.mc-meter { position: relative; height: 6px; max-width: 240px; border-radius: 3px; background: color-mix(in oklab, var(--viz-1) 16%, var(--surface)); overflow: hidden; }
+.mc-meter-fill { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--viz-1); }
+.mc-meter-fill--warn { background: var(--warning); }
+
+.mc-split-wrap { position: relative; max-width: 240px; padding: 3px 0; }
+.mc-split { display: flex; gap: 2px; height: 8px; }
+.mc-split-part { display: block; height: 100%; }
+.mc-split-part:first-child { border-radius: 4px 0 0 4px; }
+.mc-split-part:last-child { border-radius: 0 4px 4px 0; }
+.mc-split-part:only-child { border-radius: 4px; }
+.mc-split-part--you { background: var(--speaker-you); }
+.mc-split-part--them { background: var(--speaker-them); }
+.mc-tick { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text); }
+
+.mc-range { position: relative; height: 14px; max-width: 240px; }
+.mc-range-track { position: absolute; left: 0; right: 0; top: 5px; height: 4px; border-radius: 2px; background: var(--surface-3); }
+.mc-range-band { position: absolute; top: 5px; height: 4px; background: color-mix(in oklab, var(--viz-1) 35%, var(--surface-3)); }
+.mc-range .mc-tick { top: 1px; bottom: 1px; }
+.mc-range-dot { position: absolute; top: 2px; width: 10px; height: 10px; margin-left: -5px; border-radius: 50%; background: var(--viz-1); box-shadow: 0 0 0 2px var(--surface); }
+
+.mc-pair { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--space-1) var(--space-3); max-width: 240px; }
+.mc-pair-name { font-size: var(--text-xs); line-height: var(--lh-xs); color: var(--text-muted); }
+.mc-pair-track { display: block; height: 6px; }
+.mc-pair-bar { display: block; height: 100%; min-width: 2px; border-radius: 0 3px 3px 0; }
+.mc-pair-bar--base { background: var(--mark-muted); }
+.mc-pair-bar--current { background: var(--viz-1); }
+
+@media (forced-colors: active) {
+  .mc-bar, .mc-meter-fill, .mc-split-part, .mc-range-dot, .mc-pair-bar, .mc-tick { background: CanvasText; }
+  .mc-split-part--them, .mc-bar--base { background: GrayText; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .st-ring-arc { transition: none; }
+}
+@media print {
+  .st-ring-arc { transition: none; }
+}

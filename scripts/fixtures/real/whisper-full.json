@@ -1,0 +1,32 @@
+{
+  "result": { "language": "en" },
+  "transcription": [
+    {
+      "timestamps": { "from": "00:00:00,000", "to": "00:00:03,000" },
+      "offsets": { "from": 0, "to": 3000 },
+      "text": " Tell me about a launch.",
+      "tokens": [
+        { "text": "[_BEG_]", "offsets": { "from": 0, "to": 0 }, "id": 50363, "p": 0.9 },
+        { "text": " Tell", "offsets": { "from": 120, "to": 400 }, "id": 1, "p": 0.9 },
+        { "text": " me", "offsets": { "from": 400, "to": 600 }, "id": 2, "p": 0.9 },
+        { "text": " about", "offsets": { "from": 600, "to": 900 }, "id": 3, "p": 0.9 },
+        { "text": " a", "offsets": { "from": 900, "to": 1000 }, "id": 4, "p": 0.9 },
+        { "text": " lau", "offsets": { "from": 1000, "to": 1300 }, "id": 5, "p": 0.9 },
+        { "text": "nch", "offsets": { "from": 1300, "to": 1600 }, "id": 6, "p": 0.9 },
+        { "text": ".", "offsets": { "from": 1600, "to": 1700 }, "id": 7, "p": 0.9 },
+        { "text": "[_TT_150]", "offsets": { "from": 3000, "to": 3000 }, "id": 50513, "p": 0.9 }
+      ]
+    },
+    {
+      "timestamps": { "from": "00:00:03,000", "to": "00:00:06,000" },
+      "offsets": { "from": 3000, "to": 6000 },
+      "text": " Sure thing.",
+      "tokens": [
+        { "text": " Sure", "offsets": { "from": 3200, "to": 3500 }, "id": 8, "p": 0.9 },
+        { "text": " thing", "offsets": { "from": 3500, "to": 3900 }, "id": 9, "p": 0.9 },
+        { "text": ".", "offsets": { "from": 3900, "to": 4000 }, "id": 10, "p": 0.9 },
+        { "text": "<|endoftext|>", "offsets": { "from": 6000, "to": 6000 }, "id": 50256, "p": 0.9 }
+      ]
+    }
+  ]
+}

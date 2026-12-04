@@ -1,0 +1,15 @@
+/* Pay question section on the notes page (Summary tab). §3 token names only; prefix practical-. Reuses .rp-sum-block / .rp-sum-h. */
+.practical-h { margin-bottom: var(--space-4); }
+.practical-verdict { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); margin: 0 0 var(--space-4); }
+.practical-note { margin: 0 0 var(--space-4); }
+.practical-ev { margin: 0 0 var(--space-4); padding-left: var(--space-4); border-left: 3px solid var(--border); }
+.practical-quote { margin: 0 0 var(--space-2); font-style: italic; }
+.practical-ref { margin: 0; font-size: var(--text-md); color: var(--text-muted); }
+.practical-sub { margin: var(--space-5) 0 var(--space-3); font-size: var(--title-sm); line-height: var(--lh-title-sm); font-weight: var(--weight-semibold); }
+.practical-try { margin: 0; }
+.practical-caption { margin: var(--space-5) 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+
+@media print {
+  .practical-block { break-inside: avoid; }
+  .practical-block .fb-time { border: 0; padding: 0; background: none; }
+}

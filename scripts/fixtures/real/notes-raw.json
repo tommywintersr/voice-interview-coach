@@ -1,0 +1,25 @@
+{
+  "mode": "diarized",
+  "turns": [
+    { "idx": 0, "label": "A", "start_ms": 0, "end_ms": 5000, "text": "Hi, thanks for making the time today. Can you hear me okay?" },
+    { "idx": 1, "label": "B", "start_ms": 30000, "end_ms": 33000, "text": "Yes, I can hear you fine, thanks for having me." },
+    { "idx": 2, "label": "A", "start_ms": 60000, "end_ms": 65000, "text": "Great. So to start, tell me about a platform you rebuilt that other teams depended on, and what changed?" },
+    { "idx": 3, "label": "B", "start_ms": 90000, "end_ms": 115000, "text": "Um, so I led the routing platform rebuild across three teams, and we split the work into phases by risk so each release could be rolled back safely. We measured late deliveries every week, and after the second phase they dropped by a third, which let the operations group plan staffing with more confidence." },
+    { "idx": 4, "label": "A", "start_ms": 120000, "end_ms": 125000, "text": "What did you personally own in that rebuild?" },
+    { "idx": 5, "label": "B", "start_ms": 150000, "end_ms": 175000, "text": "I owned the roadmap and the trade-offs with the data team, and I wrote the launch plan with support. Uh, I also ran the weekly review where we decided which risks to take next, and I was the one who called the rollback when the second release broke the billing export." },
+    { "idx": 6, "label": "A", "start_ms": 180000, "end_ms": 185000, "text": "Thanks. Walk me through how you decided what to cut from the roadmap when the deadline moved." },
+    { "idx": 7, "label": "B", "start_ms": 210000, "end_ms": 235000, "text": "I listed every item with its customer impact and its cost, and then I cut the two reporting features that nobody had asked for in a quarter. I told the sales lead first because they had promised one of them, and we agreed a date for the next release." },
+    { "idx": 8, "label": "A", "start_ms": 240000, "end_ms": 245000, "text": "How do you work with engineering leads when you disagree on scope? And how do you handle a stakeholder who keeps changing requirements?" },
+    { "idx": 9, "label": "B", "start_ms": 270000, "end_ms": 295000, "text": "When we disagree on scope I ask the engineering lead to size the two smallest versions, and we pick the one that still proves the customer outcome. Um, if we still disagree, I write down the trade-off and we take it to the group lead together the same week." },
+    { "idx": 10, "label": "A", "start_ms": 300000, "end_ms": 305000, "text": "If you had a $2M budget for the platform next year, where would you spend it first?" },
+    { "idx": 11, "label": "B", "start_ms": 330000, "end_ms": 355000, "text": "I would spend it first on the reliability work, because the outages were costing the operations group more time than any missing feature, and then on the partner integrations that sales kept asking for in every quarterly review." },
+    { "idx": 12, "label": "A", "start_ms": 360000, "end_ms": 365000, "text": "What are your salary expectations for this role?" },
+    { "idx": 13, "label": "B", "start_ms": 390000, "end_ms": 396000, "text": "I'm looking for around $130k base, depending on the whole package." },
+    { "idx": 14, "label": "A", "start_ms": 420000, "end_ms": 423000, "text": "Okay, noted. Let's keep going." },
+    { "idx": 15, "label": "B", "start_ms": 450000, "end_ms": 452000, "text": "Sounds good to me." },
+    { "idx": 16, "label": "A", "start_ms": 480000, "end_ms": 485000, "text": "Tell me about a launch that went badly and what you learned from it?" },
+    { "idx": 17, "label": "B", "start_ms": 510000, "end_ms": 535000, "text": "We launched the new carrier dashboard without a pilot, and the first week the numbers were wrong for two regions because of a time zone bug. I learned to run a two week pilot with one region first, and since then every launch on my team starts with a pilot and a rollback plan." },
+    { "idx": 18, "label": "A", "start_ms": 540000, "end_ms": 543000, "text": "Do you have any questions for me?" },
+    { "idx": 19, "label": "B", "start_ms": 570000, "end_ms": 576000, "text": "What does the team look like today, and how is it split across product areas?" }
+  ]
+}

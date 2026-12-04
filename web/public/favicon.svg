@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32">
+  <style>
+    .sq { fill: #3346C8 }
+    .b { stroke: #FFFFFF; stroke-width: 2.5; stroke-linecap: round }
+    @media (prefers-color-scheme: dark) { .sq { fill: #8F9CFF } .b { stroke: #10132E } }
+  </style>
+  <rect class="sq" width="24" height="24" rx="6"/>
+  <line class="b" x1="4" x2="4" y1="10.25" y2="13.75"/>
+  <line class="b" x1="8" x2="8" y1="7.75" y2="16.25"/>
+  <line class="b" x1="12" x2="12" y1="5.25" y2="18.75"/>
+  <line class="b" x1="16" x2="16" y1="7.75" y2="16.25"/>
+  <line class="b" x1="20" x2="20" y1="10.25" y2="13.75"/>
+</svg>

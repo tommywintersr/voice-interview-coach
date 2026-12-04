@@ -1,0 +1,30 @@
+/* StageProgress (ui-shell-wizard.md §7). Tokens only. Live job progress is not a callout (R5, R15). */
+.sp { max-width: 640px; }
+.sp-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+.sp-title { margin: 0; font-size: var(--title-sm); line-height: var(--lh-title-sm); font-weight: var(--weight-semibold); }
+.sp-clock { font-family: var(--mono); font-size: var(--text-sm); font-variant-numeric: tabular-nums; color: var(--text-muted); }
+.sp-note { margin: var(--space-2) 0 0; color: var(--text-muted); font-size: var(--text-md); }
+.sp-list { list-style: none; margin: var(--space-5) 0 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.sp-row {
+  display: flex; align-items: flex-start; gap: var(--space-4); padding: var(--space-3) var(--space-4); border-radius: var(--radius);
+  color: var(--text-muted);
+}
+.sp-row--active { background: var(--surface-2); color: var(--text); }
+.sp-row--done { color: var(--text); }
+.sp-row--error { color: var(--text); background: var(--danger-soft); }
+.sp-icon { flex: 0 0 auto; margin-top: 2px; color: var(--text-muted); }
+.sp-row--active .sp-icon { color: var(--text); }
+.sp-row--done .sp-icon { color: var(--success); }
+.sp-row--error .sp-icon { color: var(--danger); }
+.sp-main { flex: 1 1 auto; min-width: 0; }
+.sp-label { font-weight: var(--weight-medium); }
+.sp-row--pending .sp-label { font-weight: var(--weight-regular); }
+.sp-detail, .sp-live { margin-top: 2px; font-size: var(--text-sm); line-height: var(--lh-sm); color: var(--text-muted); }
+.sp-dur {
+  flex: 0 0 auto; margin-top: 1px; font-family: var(--mono); font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums; color: var(--text-muted);
+}
+.sp-count { margin: var(--space-4) 0 0; font-size: var(--text-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.sp-spin { animation: sp-spin 1s linear infinite; }
+@keyframes sp-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .sp-spin { animation: none; } }

@@ -1,0 +1,98 @@
+/* Review transcript, filter tabs, inline note cards, Notes section blocks (review-player.md §8, §12; ui-overhaul.md §7.3).
+   rp- classes; §3 token names only. `hidden` goes on block wrappers only (rows, card items, panels), never on a flex or
+   grid element (Gate 28). */
+
+/* ---------- filter tabs: the one nested tablist (R10); line style from kit .tabs, a tighter strip here ---------- */
+.tabs.rp-tabs { gap: var(--space-4); margin: 0 0 var(--space-4); }
+/* The filter tabs and the S/M/L text-size choice share one row; the size control wraps under on narrow screens. */
+.rp-tabbar { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+.rp-tabbar > .rp-tabs { flex: 1 1 auto; min-width: 0; }
+.rp-size { margin: 0 0 var(--space-4); }
+.rp-size .seg-opt { min-width: 32px; justify-content: center; padding: 0 var(--space-3); }
+.rp-tx[data-size="s"] .fb-turn-text { font-size: var(--text-sm); line-height: var(--lh-sm); }
+.rp-tx[data-size="l"] .fb-turn-text { font-size: var(--text-lg); line-height: var(--lh-lg); }
+.rp-tab .pill { margin-inline-start: var(--space-1); }
+
+.rp-panel { min-width: 0; }
+
+/* ---------- transcript ---------- */
+.rp-tx { position: relative; }
+.rp-tx:focus { outline: none; }
+.rp-tx:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+.rp-tx .fb-turns { padding: 0; }
+.rp-tx .fb-turn-text { max-width: 75ch; }
+.fb-turn[data-context] .fb-turn-text {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+  color: var(--text-muted);
+}
+.rp-ctx-label { font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-caps); text-transform: uppercase; color: var(--text-muted); }
+
+.rp-tab-head {
+  margin: 0 0 var(--space-4); padding: var(--space-4) var(--space-5); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+}
+.rp-tab-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.rp-tab-h { margin: 0; font-size: var(--title-sm); line-height: var(--lh-title-sm); font-weight: var(--weight-semibold); }
+.rp-tab-h--sub { margin-top: var(--space-5); font-size: var(--text-md); color: var(--text); }
+.rp-tab-head .fb-empty { margin: var(--space-3) 0 0; }
+.rp-tab-head .fb-subtitle { margin: var(--space-3) 0 0; }
+
+.rp-across { margin: 0 0 var(--space-5); }
+.rp-across-h {
+  margin: 0 0 var(--space-3); font-size: var(--text-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-caps);
+  text-transform: uppercase; color: var(--text-muted);
+}
+.rp-across-list { list-style: none; margin: 0; padding: 0; }
+.rp-across-list > li { margin: 0 0 var(--space-3); }
+
+/* ---------- inline note cards (and the answer Sheet's note blocks, which take --rp-tone from these) ---------- */
+.rp-card-li { list-style: none; padding: var(--space-1) 0 var(--space-3) 52px; }
+.rp-note {
+  --rp-tone: var(--border-strong);
+  position: relative; isolation: isolate; max-width: 75ch; padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--border); border-left: 3px solid var(--rp-tone); border-radius: var(--radius); background: var(--surface);
+  scroll-margin-top: calc(var(--fb-sticky-top, 0px) + var(--rp-mini-h, 48px) + 16px);
+}
+.rp-note--good { --rp-tone: var(--note-good); }
+.rp-note--gap { --rp-tone: var(--note-gap); }
+.rp-note--improve { --rp-tone: var(--note-improve); }
+.rp-note--accuracy { --rp-tone: var(--note-accuracy); }
+.rp-note:focus { outline: none; }
+.rp-note.is-hl { box-shadow: 0 0 0 2px var(--rp-tone); }
+.rp-note .fb-flash { border-radius: inherit; }
+.rp-note-type {
+  display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-3);
+  font-size: var(--text-xs); line-height: var(--lh-xs); font-weight: var(--weight-semibold); letter-spacing: var(--tracking-caps);
+  text-transform: uppercase; color: var(--text-muted);
+}
+.rp-note .fb-imp-head { margin-bottom: var(--space-3); }
+
+/* ---------- jump to current: a floating bar (R16: raised surface, hairline, no shadow; never the accent, R4) ---------- */
+.rp-jump-wrap {
+  position: sticky; bottom: var(--space-5); z-index: var(--z-sticky); display: flex; justify-content: center; margin-top: var(--space-3);
+  pointer-events: none;
+}
+.rp-jump {
+  pointer-events: auto; display: inline-flex; align-items: center; gap: var(--space-3); min-height: var(--tap); padding: 0 var(--space-6);
+  border-radius: var(--radius-full); border: 1px solid var(--border-strong); background: var(--surface-raised); color: var(--text);
+  font: inherit; font-size: var(--text-md); font-weight: var(--weight-semibold); cursor: pointer;
+}
+.rp-jump:hover { background: var(--surface-3); }
+.rp-jump:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* ---------- Notes section blocks (Level read, Screen report, Pay question): spacing, not boxes (R16) ---------- */
+.rp-sum-block { margin: 0; padding: 0; }
+.rp-sum-h:focus { outline: none; }
+.rp-sum-h:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+@media (max-width: 767.98px) {
+  .rp-card-li { padding-left: 0; }
+}
+
+@media print {
+  .rp-tabs, .rp-jump-wrap, .rp-tab-head { display: none !important; }
+  #rp-panel [hidden] { display: block !important; }
+  .fb-turn[data-context] .fb-turn-text { display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible; color: var(--text-muted); }
+  .rp-ctx-label { display: none; }
+  .rp-note, .rp-card-li, .rp-sum-block { break-inside: avoid; }
+  .rp-note.is-hl { box-shadow: none; }
+}

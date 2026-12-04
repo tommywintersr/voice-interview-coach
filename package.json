@@ -1,0 +1,58 @@
+{
+  "name": "voice-interview-coach",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "concurrently -n server,web -c blue,green \"tsx watch server/index.ts\" \"vite --config web/vite.config.ts\"",
+    "server": "tsx server/index.ts",
+    "web": "vite --config web/vite.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "setup:agent": "tsx scripts/setup-agent.ts",
+    "check:outbound": "tsx scripts/check-outbound.ts",
+    "check:llm": "tsx scripts/check-llm.ts",
+    "check:call": "tsx scripts/smoke-call.ts",
+    "check:feedback": "tsx scripts/check-feedback.ts",
+    "check:phone": "tsx scripts/check-phone.ts",
+    "phone:disarm": "tsx scripts/disarm-line.ts",
+    "check:chaining": "tsx scripts/check-sources.ts && tsx scripts/check-chaining.ts",
+    "check:jobs": "tsx scripts/check-jobs.ts",
+    "check:llm-stream": "tsx scripts/check-llm-stream.ts",
+    "check:review-player": "tsx scripts/check-review-player.ts",
+    "check:reps": "tsx scripts/check-reps.ts",
+    "check:pay": "tsx scripts/check-pay.ts",
+    "check:ui": "tsx web/src/views/setup/check-setup.ts && tsx web/src/views/reps/check-reps-ui.ts && tsx web/src/views/debrief/check-debrief-ui.ts && tsx web/src/views/postcall/check-stages.ts && tsx web/src/views/feedback/check-quickstats.ts && tsx web/src/views/feedback/check-answers.ts && tsx web/src/views/feedback/extras/check-extras.ts && tsx web/src/components/stats/check-stats.ts && tsx web/src/views/call/check-call-ui.ts && tsx web/src/views/sessions/check-sections.ts && tsx web/src/views/real/check-real-ui.ts && tsx web/src/views/progress/check-real-view.ts",
+    "check:ui-tokens": "tsx scripts/check-ui-tokens.ts",
+    "check:real": "tsx scripts/check-real.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource-variable/newsreader": "^5.3.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "lucide-react": "^1.79.0",
+    "marked": "^18.3.0",
+    "phonic": "^0.33.7",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "ws": "^8.23.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/ws": "^8.18.2",
+    "@vitejs/plugin-react": "^6.3.0",
+    "concurrently": "^10.0.7",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "optionalDependencies": {
+    "sherpa-onnx-node": "^2.0.3"
+  }
+}

@@ -1,0 +1,11 @@
+[
+  { "start_ms": 0, "end_ms": 4000, "text": "Hi, I'm Zqxa, thanks for joining. Tell me about a product you launched?", "words": [] },
+  { "start_ms": 5000, "end_ms": 30000, "text": "Sure. Last year I led the launch of a routing assistant for dispatchers, working closely with zqxa's old team in operations, and I owned the roadmap, the pilot plan and the trade-offs with data science from the first prototype to general release.", "words": [] },
+  { "start_ms": 30500, "end_ms": 45000, "text": "We measured adoption every week and late deliveries dropped by a third after the second phase.", "words": [] },
+  { "start_ms": 47000, "end_ms": 50000, "text": "How did you work with ZQXA’s group on pricing?", "words": [] },
+  { "start_ms": 51000, "end_ms": 70000, "text": "We agreed on a shared metric first, then I ran two pricing experiments with finance and wrote the decision memo myself, which the leadership team approved after one review round with the sales leads and Zqxavier from support.", "words": [] },
+  { "start_ms": 71000, "end_ms": 74000, "text": "What salary are you expecting for this role?", "words": [] },
+  { "start_ms": 75000, "end_ms": 80000, "text": "Around one eighty base.", "words": [] },
+  { "start_ms": 81000, "end_ms": 84000, "text": "Great. Any questions for me?", "words": [] },
+  { "start_ms": 85000, "end_ms": 95000, "text": "Yes, what does the team look like next year?", "words": [] }
+]

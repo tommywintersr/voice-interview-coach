@@ -1,0 +1,12 @@
+{
+  "questions": [
+    { "asked_turn_idx": 2, "text": "tell me about a platform you rebuilt that other teams depended on, and what changed?", "intent": "Ownership: what you owned and what changed", "follow_ups": [{ "turn_idx": 4, "text": "What did you personally own in that rebuild?" }] },
+    { "asked_turn_idx": 3, "text": "I led the routing platform rebuild across three teams", "intent": "Candidate turn: never kept", "follow_ups": [] },
+    { "asked_turn_idx": 6, "text": "How did you prioritise when the deadline changed?", "intent": "Paraphrase: never kept", "follow_ups": [] },
+    { "asked_turn_idx": 8, "text": "How do you work with engineering leads when you disagree on scope?", "intent": "Collaboration: how you settle scope", "follow_ups": [] },
+    { "asked_turn_idx": 8, "text": "how do you handle a stakeholder who keeps changing requirements?", "intent": "Second in one turn: never kept", "follow_ups": [] },
+    { "asked_turn_idx": 10, "text": "If you had a $2M budget for the platform next year, where would you spend it first?", "intent": "Pay figure: never kept", "follow_ups": [] },
+    { "asked_turn_idx": 12, "text": "What are your salary expectations for this role?", "intent": "Pay: never kept", "follow_ups": [] },
+    { "asked_turn_idx": 16, "text": "Tell me about a launch that went badly and what you learned from it?", "intent": "a launch that went badly", "follow_ups": [] }
+  ]
+}

@@ -1,0 +1,24 @@
+/* Home (ui-overhaul.md §6.1). hm- prefix, token names only. Single column on phone; Jobs in play | Practise next
+   side by side at >= 1024px. */
+.hm .ph-subtitle { font-size: var(--text-sm); line-height: var(--lh-sm); }
+.hm-callout { margin: 0 0 var(--space-5); }
+.hm-next { margin: 0 0 var(--space-8); }
+.hm-err { margin: var(--space-3) 0 0; color: var(--danger); font-size: var(--text-sm); line-height: var(--lh-sm); }
+.hm-muted, .hm-line { margin: 0 0 var(--space-4); color: var(--text-muted); font-size: var(--text-sm); line-height: var(--lh-sm); }
+.hm-line a { color: var(--accent); }
+.hm-wait { color: var(--text-muted); }
+
+.st-grid.hm-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); margin: 0 0 var(--space-8); }
+.hm-tiles .st-tile { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: var(--space-4) var(--space-5); }
+
+.hm-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-8); }
+.hm-cols > .sec:last-child { margin-bottom: var(--space-8); }
+.hm-skel-row { height: var(--row-list); background: var(--surface-2); list-style: none; }
+
+@media (min-width: 1024px) {
+  .hm-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hm-cols > .sec { margin-bottom: var(--space-8); }
+}
+@media (max-width: 767.98px) {
+  .st-grid.hm-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

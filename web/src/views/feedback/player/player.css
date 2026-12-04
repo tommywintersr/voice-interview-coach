@@ -1,0 +1,148 @@
+/* Review player (review-player.md §3–§7, §10, §11). Layout kept (ui-overhaul.md §7.10); §3 token names only (no hex,
+   rgb or named colours). Flat: no card shadow (§14); floating bars use the raised surface and a hairline (R16). */
+
+.rp-audio-el { display: none; }
+
+.rp-player {
+  min-width: 0; padding: var(--space-5); background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+}
+
+/* ---------- stage: the call tile reused read-only (call.css), locals of .call-root defined here ---------- */
+.rp-stage {
+  --call-glow: color-mix(in oklab, var(--accent) 45%, transparent);
+  --call-avatar-l: 32%;
+  --call-level: 0;
+  --call-gap: 16px;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--call-gap); margin: 0 0 var(--space-5);
+}
+.rp-stage .call-tile { width: 100%; aspect-ratio: 16 / 9; }
+/* ring stays, breathing only while playing */
+.rp-stage:not([data-playing="true"]) .call-tile::before { animation: none; }
+.rp-stage:not([data-playing="true"]) .call-tile--self[data-active="true"]::before { opacity: 0; }
+.rp-stage[data-playing="true"] .call-tile--self[data-active="true"]::before { animation: call-breathe 1.6s ease-in-out infinite alternate; }
+@media (max-width: 767.98px) {
+  .rp-stage { --call-gap: 10px; }
+  .rp-stage .call-tile { aspect-ratio: 4 / 3; }
+  .rp-stage .call-plate-title { display: none; }
+  .rp-stage .call-plate { left: 6px; bottom: 6px; max-width: calc(100% - 12px); }
+}
+
+/* ---------- timeline ---------- */
+.rp-timeline { margin: 0 0 var(--space-4); }
+.rp-tl-area { position: relative; }
+
+.rp-marks { position: relative; height: 40px; }
+.rp-mark {
+  position: absolute; bottom: 2px; transform: translateX(-50%);
+  min-width: 24px; min-height: 24px; padding: 3px 0; border: 0; border-radius: var(--radius-sm); background: transparent;
+  display: flex; flex-direction: column-reverse; align-items: center; justify-content: flex-start; gap: 1px; cursor: pointer;
+}
+.rp-mark:hover { background: var(--surface-2); }
+.rp-shape { display: block; flex: none; width: 9px; height: 9px; }
+.rp-shape--good { color: var(--note-good); }
+.rp-shape--gap { color: var(--note-gap); }
+.rp-shape--improve { color: var(--note-improve); }
+.rp-shape--accuracy { color: var(--note-accuracy); }
+.rp-mark .rp-shape { transition: transform var(--dur-fast) var(--ease-out); }
+.rp-mark:hover .rp-shape { transform: scale(1.15); }
+
+.rp-track {
+  position: relative; height: 34px; border-radius: var(--radius-sm); background: var(--surface-2);
+  cursor: pointer; touch-action: none; user-select: none;
+}
+.rp-track:focus { outline: none; }
+.rp-track:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.rp-lane { position: absolute; left: 0; right: 0; }
+.rp-lane--them { top: 5px; height: 9px; }
+.rp-lane--you { top: 17px; height: 12px; }
+.rp-seg { position: absolute; top: 0; bottom: 0; min-width: 2px; border-radius: 3px; }
+.rp-lane--them .rp-seg { background: var(--speaker-them); }
+.rp-lane--you .rp-seg { background: var(--speaker-you); }
+.rp-lane--you .rp-seg.is-long,
+.rp-key--long {
+  background: repeating-linear-gradient(135deg, var(--speaker-you) 0 4px, color-mix(in srgb, var(--speaker-you) 35%, var(--surface-2)) 4px 8px);
+}
+.rp-bar { position: absolute; left: 8px; right: 8px; top: 13px; height: 8px; border-radius: var(--radius-full); background: var(--border); overflow: hidden; }
+.rp-fill { display: block; width: 100%; height: 100%; background: var(--text-muted); transform-origin: left; transform: scaleX(0); }
+.rp-head-clip { position: absolute; inset: 0; overflow: hidden; pointer-events: none; border-radius: inherit; }
+.rp-playhead { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; transform: translateX(0); }
+.rp-playhead-line { position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; border-radius: 1px; background: var(--text); }
+
+.rp-ticks { position: relative; height: 30px; }
+.rp-tick {
+  position: absolute; top: 0; transform: translateX(-50%);
+  min-width: 24px; min-height: 24px; padding: 2px 2px 0; border: 0; border-radius: var(--radius-sm); background: transparent;
+  display: flex; flex-direction: column; align-items: center; gap: 1px; cursor: pointer;
+  font: inherit; font-size: var(--text-xs); line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--text-muted);
+}
+.rp-tick:hover { color: var(--text); background: var(--surface-2); }
+.rp-tick-dot { display: inline-block; width: 2px; height: 8px; border-radius: 1px; background: var(--text-muted); }
+
+.rp-legend {
+  list-style: none; margin: var(--space-3) 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5);
+  font-size: var(--text-xs); line-height: var(--lh-xs); color: var(--text-muted);
+}
+.rp-legend li { display: inline-flex; align-items: center; gap: var(--space-3); }
+.rp-key { display: inline-block; width: 14px; height: 8px; border-radius: 2px; }
+.rp-key--them { background: var(--speaker-them); }
+.rp-key--you { background: var(--speaker-you); }
+
+/* ---------- controls ---------- */
+.rp-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+.rp-ctl-main, .rp-ctl-side { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); min-width: 0; }
+.rp-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3); min-width: 36px; height: 36px; padding: 0 var(--space-3);
+  border-radius: var(--radius-full); border: 1px solid var(--border); background: var(--surface); color: var(--text);
+  font: inherit; font-size: var(--text-md); font-weight: var(--weight-semibold); cursor: pointer;
+}
+.rp-btn:hover:not(:disabled) { background: var(--surface-2); }
+.rp-btn:disabled { opacity: .5; cursor: not-allowed; }
+.rp-btn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.rp-btn[aria-pressed="true"] { background: var(--surface-3); border-color: var(--border-strong); }
+.rp-btn--text { padding: 0 var(--space-4); }
+/* The big play button is the Recording tab's one filled control (R4). */
+.rp-btn--play { width: 44px; height: 44px; background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.rp-btn--play:hover:not(:disabled) { background: var(--accent-hover); }
+.rp-readout { font-size: var(--text-md); font-variant-numeric: tabular-nums; min-width: 13ch; white-space: nowrap; }
+.rp-speaker { font-size: var(--text-md); color: var(--text-muted); min-width: 0; }
+.fb-root select.rp-speed { width: auto; padding: var(--space-2) calc(var(--space-3) + 20px) var(--space-2) var(--space-3); border-radius: var(--radius-sm); font-size: var(--text-md); background-color: var(--surface); background-position: calc(100% - var(--space-3) - 5px) 52%, calc(100% - var(--space-3)) 52%; }
+.rp-volume { width: 90px; accent-color: var(--text); }
+@media (pointer: coarse) { .rp-volume { display: none; } }
+
+/* ---------- mini player: a zero-height sticky anchor directly under the page tablist (never takes space) ---------- */
+.rp-mini-anchor { position: sticky; top: var(--fb-sticky-top, 0px); height: 0; z-index: var(--z-sticky); }
+.rp-mini-anchor--inflow { height: var(--rp-mini-h, 48px); margin-bottom: var(--space-5); }
+.rp-mini-anchor--inflow .rp-mini { border-top: 1px solid var(--border); border-radius: var(--radius); }
+.rp-mini {
+  position: absolute; inset-inline: 0; top: 0; height: var(--rp-mini-h, 48px);
+  display: flex; align-items: center; gap: var(--space-4); padding: 0 var(--space-4);
+  background: var(--surface-raised); border: 1px solid var(--border); border-top: 0; border-radius: 0 0 var(--radius) var(--radius);
+  opacity: 0; transform: translateY(-8px); pointer-events: none;
+  transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out);
+}
+.rp-mini[data-shown="true"] { opacity: 1; transform: none; pointer-events: auto; }
+/* Mini bar play: outlined, so the page's one filled button stays the view's primary (R4). */
+.rp-btn--play.rp-btn--mini { width: 36px; height: 36px; background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+.rp-btn--play.rp-btn--mini:hover:not(:disabled) { background: var(--surface-2); }
+.rp-mini-bar { flex: 1 1 auto; min-width: 40px; height: 4px; border-radius: var(--radius-full); background: var(--border); overflow: hidden; }
+.rp-mini .rp-speaker { max-width: 40%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- touch targets below 768 px ---------- */
+@media (max-width: 767.98px) {
+  .rp-player { padding: var(--space-4); border-radius: var(--radius); }
+  .rp-btn, .rp-btn--play.rp-btn--mini { min-width: var(--tap); height: var(--tap); }
+  .rp-mark { min-height: 32px; }
+  .rp-tick { min-height: 28px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rp-mini, .rp-mark .rp-shape { transition: none; }
+  .rp-mark:hover .rp-shape { transform: none; }
+  .rp-stage .call-tile::before { animation: none !important; }
+  .rp-stage .call-tile--self[data-active="true"]::before { opacity: 0; }
+}
+
+@media print {
+  .rp-player, .rp-mini-anchor { display: none !important; }
+}

@@ -1,0 +1,62 @@
+/* Drills page and drill pages (docs/plans/ui-overhaul.md §7.9). dr- classes (the old rp- prefix clashed with the review
+   player); the rt- classes live in drill/drill.css. Token names only. The pg- rules at the end serve Progress. */
+.dr-page { display: flex; flex-direction: column; gap: var(--space-8); }
+.dr-empty { margin: 0 0 var(--space-4); }
+.dr-today { font-variant-numeric: tabular-nums; margin-left: var(--space-3); }
+.dr-all { margin: var(--space-4) 0 0; font-size: var(--text-md); }
+.dr-voice { display: flex; align-items: center; gap: var(--space-4); }
+.dr-voice label { font-size: var(--text-md); color: var(--text-muted); }
+.dr-voice select { max-width: 100%; width: auto; }
+
+/* suggestion and mixed-set cards */
+.dr-suggs { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-5); }
+.dr-sugg, .dr-mix { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; margin: 0; }
+.dr-card-h { margin: 0; font-size: var(--title-sm); line-height: var(--lh-title-sm); font-weight: var(--weight-semibold); }
+.dr-card-p { margin: 0; }
+.dr-sugg-item { margin: 0; font-weight: var(--weight-medium); }
+.dr-card-foot { margin-top: auto; padding-top: var(--space-3); }
+.dr-mix--locked { background: var(--surface-2); }
+.dr-mix-list { margin: 0; padding-left: var(--space-7); font-size: var(--text-md); line-height: var(--lh-md); }
+
+/* core drills: compact tiles, three columns */
+.dr-group + .dr-group { margin-top: var(--space-7); }
+.dr-group-h { margin: 0 0 var(--space-4); font-size: var(--text-md); line-height: var(--lh-md); font-weight: var(--weight-semibold); color: var(--text-muted); }
+.dr-tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+.dr-tile { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); min-width: 0; }
+.dr-tile-open { display: flex; flex-direction: column; gap: var(--space-2); text-align: left; background: none; border: 0; padding: 0; font: inherit; color: var(--text); cursor: pointer; min-width: 0; }
+.dr-tile-open:hover .dr-tile-title { text-decoration: underline; }
+.dr-tile-title { font-weight: var(--weight-medium); overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
+.dr-tile-sub { color: var(--text-muted); font-size: var(--text-sm); line-height: var(--lh-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dr-tile-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: auto; }
+.dr-tile-pill { min-width: 0; }
+.dr-act { display: inline-flex; align-items: center; gap: var(--space-2); flex: 0 0 auto; }
+
+/* item Sheet and build Sheet */
+.dr-sheet { display: flex; flex-direction: column; gap: var(--space-4); }
+.dr-sheet-sub { margin: 0; }
+.dr-sheet-h { margin: 0; font-size: var(--text-md); line-height: var(--lh-md); font-weight: var(--weight-semibold); }
+.dr-build { display: flex; flex-direction: column; gap: var(--space-4); }
+.dr-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.dr-field label { font-size: var(--text-md); font-weight: var(--weight-medium); color: var(--text-muted); }
+.dr-field select { max-width: 100%; }
+.dr-check { display: flex; align-items: center; gap: var(--space-3); font-size: var(--text-ui); }
+
+/* Progress: "Practise" links and the Drills section */
+.pg-practise { margin-left: var(--space-3); font-size: var(--text-md); white-space: nowrap; }
+.pg-practise-line { margin-left: var(--space-2); }
+.pg-drills { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-3); }
+.pg-drill { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); padding: var(--space-3) 0; border-bottom: 1px solid var(--border); }
+.pg-drill:last-child { border-bottom: 0; }
+.pg-drill-name { font-weight: var(--weight-semibold); min-width: 11rem; }
+.pg-drill-counts { font-variant-numeric: tabular-nums; color: var(--text-muted); font-size: var(--text-md); }
+.pg-drill-link { margin-left: auto; font-size: var(--text-md); }
+.pg-practise-callout { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-4); }
+.pg-practise-callout .btn { margin-left: 0; }
+
+@media (max-width: 900px) { .dr-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  .dr-tiles { grid-template-columns: minmax(0, 1fr); }
+  .dr-voice { flex-wrap: wrap; }
+  .pg-drill-link { margin-left: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .dr-page *, .pg-drills * { transition: none !important; animation: none !important; } }

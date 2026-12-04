@@ -1,0 +1,13 @@
+.env
+.env.*
+!.env.example
+node_modules/
+data/
+dist/
+*.log
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+reports/
+research_notes/
+.DS_Store
+.claude/launch.json

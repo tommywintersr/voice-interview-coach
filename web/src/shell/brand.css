@@ -1,0 +1,13 @@
+/* BrandMark (ui-overhaul.md §4.1). Tokens only; prefix brand-. The accent is spent here on purpose (R4). */
+.brand {
+  display: inline-flex; align-items: center; gap: var(--space-4); flex: 0 0 auto; min-width: 0;
+  color: var(--text); text-decoration: none; border-radius: var(--radius-sm);
+}
+.brand--collapsed { gap: 0; }
+.brand-glyph { display: block; flex: 0 0 auto; }
+.brand-glyph-bg { fill: var(--accent); }
+.brand-glyph-bar { stroke: var(--accent-contrast); }
+.brand-word {
+  font-family: var(--font); font-weight: var(--weight-semibold); font-size: var(--text-lg); line-height: var(--lh-md);
+  white-space: nowrap; letter-spacing: 0;
+}

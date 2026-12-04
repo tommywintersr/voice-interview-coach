@@ -1,0 +1,38 @@
+/* Real-interview debrief (docs/plans/competitor-features.md feature 8a). db- classes; token names only. */
+.db-p { margin: 0; font-size: var(--text-ui); line-height: var(--lh-ui); }
+.db-note { margin: 0 0 var(--space-5); color: var(--text-muted); font-size: var(--text-ui); line-height: var(--lh-ui); }
+.db-muted { color: var(--text-muted); }
+.db-hint { display: block; margin: var(--space-2) 0 0; color: var(--text-muted); font-size: var(--text-sm); line-height: var(--lh-sm); }
+.db-private { display: inline-flex; align-items: center; gap: var(--space-2); margin: 0; }
+.db-callout { margin: 0 0 var(--space-4); }
+.db-btn { display: inline-flex; align-items: center; gap: var(--space-3); }
+.db-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); margin: var(--space-4) 0 var(--space-2); }
+.db-stack { display: flex; flex-direction: column; gap: var(--space-8); }
+.db-rail-extra { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
+.db-rail-extra p { margin: 0; }
+
+/* recalled questions: divider rows in one list */
+.db-qs { list-style: none; margin: 0; padding: 0; }
+.db-q { padding: var(--space-5) 0; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: var(--space-3); }
+.db-q:first-child { border-top: 0; padding-top: 0; }
+.db-q-head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.db-q-text { margin: 0; font-weight: var(--weight-semibold); }
+.db-q p { margin: 0; }
+.db-quote { margin: 0; padding: var(--space-1) 0 var(--space-1) var(--space-4); border-left: 2px solid var(--border-strong); color: var(--text-muted); font-size: var(--text-ui); line-height: var(--lh-ui); overflow-wrap: anywhere; }
+.db-list { margin: 0; padding-left: var(--space-7); display: flex; flex-direction: column; gap: var(--space-3); }
+
+/* start form (inside the Sheet) */
+.db-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); margin: var(--space-4) 0; }
+.db-wide { grid-column: 1 / -1; }
+.db-field { display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.db-field input, .db-field select { width: 100%; min-width: 0; }
+.db-label { font-size: var(--text-md); font-weight: var(--weight-medium); color: var(--text-muted); }
+.db-check { display: flex; align-items: flex-start; gap: var(--space-3); margin: var(--space-4) 0; font-size: var(--text-ui); }
+.db-check input { margin-top: var(--space-2); flex: none; }
+.db-consent { font-weight: var(--weight-medium); padding: var(--space-4); border-radius: var(--radius-sm); background: var(--surface-2); }
+.db-privacy { margin: var(--space-4) 0; padding-left: var(--space-7); color: var(--text-muted); font-size: var(--text-md); line-height: var(--lh-md); display: flex; flex-direction: column; gap: var(--space-2); }
+.db-privacy b { color: var(--text); }
+
+@media (max-width: 640px) {
+  .db-grid { grid-template-columns: minmax(0, 1fr); }
+}

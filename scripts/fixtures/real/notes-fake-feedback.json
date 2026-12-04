@@ -1,0 +1,16 @@
+{
+  "enough_signal": true,
+  "overall": { "read": "Strong on ownership, thinner on trade-offs.", "outcome": "would_advance", "reason": "The rebuild answer had a measured result." },
+  "went_well": [
+    { "point": "Named a measured result", "turn_idx": 3, "quote": "after the second phase they dropped by a third" },
+    { "point": "Gave a clear number", "turn_idx": 13, "quote": "I'm looking for around $130k base" }
+  ],
+  "gaps": [{ "requirement": "Metrics", "status": "weak", "evidence": "The scope answer had no result.", "turn_idx": 9 }],
+  "improvements": [
+    { "question_id": "q2", "turn_idx": 9, "problem": "No example of a real disagreement.", "change": "Tell one specific disagreement and how it ended.", "better_outline": ["Name the disagreement", "Say what you proposed", "Say what happened"], "facts_used": [] }
+  ],
+  "accuracy": [],
+  "asked_questions": true,
+  "next_practice": { "drills": ["Scope disagreements with one real example"], "suggested_setup": "Hiring manager, realistic, 20 minutes, collaboration" },
+  "answer_tags": []
+}
